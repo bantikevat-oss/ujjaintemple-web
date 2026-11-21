@@ -97,6 +97,46 @@ export const packagesData: TourPackageData[] = [
     ]
   },
   {
+    // P1 2026-11-21: Indore is where most visitors land (airport / station); Holidify holds the
+    // "from Indore" queries. A real product, not a renamed copy — pickup and drop are in Indore.
+    slug: 'indore-ujjain-omkareshwar-2-days',
+    title: {
+      hi: 'इंदौर से उज्जैन ओंकारेश्वर टूर पैकेज (2 दिन)',
+      en: 'Ujjain Omkareshwar Tour Package from Indore (2 Days)'
+    },
+    heroImage: '/images/transport/indore-ujjain-hero.png',
+    description: {
+      hi: 'इंदौर एयरपोर्ट, रेलवे स्टेशन या बस स्टैंड से पिकअप, पहले दिन उज्जैन के प्रमुख मंदिर और रात उज्जैन में। दूसरे दिन ओंकारेश्वर ज्योतिर्लिंग के दर्शन और शाम को सीधे इंदौर ड्रॉप — ताकि वापसी की ट्रेन या उड़ान उसी दिन पकड़ी जा सके।',
+      en: 'Pickup at Indore airport, railway station or bus stand, the main Ujjain temples on day one and the night in Ujjain. Day two goes to Omkareshwar Jyotirlinga and ends with a drop back in Indore in the evening — so the return train or flight can be the same day.'
+    },
+    itinerary: [
+      {
+        dayTitle: {
+          hi: 'पहला दिन: इंदौर से उज्जैन, उज्जैन दर्शन',
+          en: 'Day 1: Indore to Ujjain, Ujjain Darshan'
+        },
+        content: {
+          hi: 'इंदौर एयरपोर्ट, स्टेशन या बस स्टैंड से पिकअप और उज्जैन के लिए प्रस्थान (लगभग 55 किमी, लगभग 1 से 1.5 घंटे)। होटल चेक-इन के बाद महाकालेश्वर ज्योतिर्लिंग, काल भैरव, हरसिद्धि माता और राम घाट। रात्रि विश्राम उज्जैन में।',
+          en: 'Pickup at Indore airport, station or bus stand and drive to Ujjain (about 55 km, approx. 1 to 1.5 hours). After hotel check-in: Mahakaleshwar Jyotirlinga, Kal Bhairav, Harsiddhi Mata and Ram Ghat. Overnight in Ujjain.'
+        }
+      },
+      {
+        dayTitle: {
+          hi: 'दूसरा दिन: ओंकारेश्वर दर्शन और इंदौर ड्रॉप',
+          en: 'Day 2: Omkareshwar Darshan and Indore Drop'
+        },
+        content: {
+          hi: 'सुबह होटल चेक-आउट और ओंकारेश्वर के लिए प्रस्थान (लगभग 140 किमी)। ओंकारेश्वर ज्योतिर्लिंग और ममलेश्वर के दर्शन, नर्मदा तट। शाम को इंदौर एयरपोर्ट, स्टेशन या बस स्टैंड पर ड्रॉप (ओंकारेश्वर से लगभग 80 किमी)।',
+          en: 'Morning check-out and drive to Omkareshwar (about 140 km). Darshan at Omkareshwar Jyotirlinga and Mamleshwar, time on the Narmada ghat. Evening drop at Indore airport, station or bus stand (about 80 km from Omkareshwar).'
+        },
+        note: {
+          hi: 'उड़ान या ट्रेन का समय फ़ॉर्म में बताएँ — दूसरे दिन का प्रस्थान उसी हिसाब से रखा जाता है।',
+          en: 'Share your flight or train time in the form — day two is timed around it.'
+        }
+      }
+    ]
+  },
+  {
     slug: 'ujjain-omkareshwar-maheshwar-mandu-4-days',
     title: {
       hi: 'उज्जैन-ओंकारेश्वर-महेश्वर-मांडू टूर पैकेज (4 दिन)',

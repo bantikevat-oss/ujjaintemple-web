@@ -1,12 +1,14 @@
-import { ClipboardList, PhoneCall, MapPinned, Check, Minus } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { ClipboardList, PhoneCall, MapPinned, Check, Minus, HeartHandshake, RotateCcw } from 'lucide-react';
 import type { Locale } from '../../i18n';
 
 /*
  * The package pages showed a day plan and a form, and nothing about what happens after the
  * form — the question a first-time buyer has before giving a number. This answers it, and the
  * FAQ goes into FAQPage schema from TourPackageDetail.
- * 🔴 No price (rates are confirmed on the call), no darshan arrangement of any kind (that is
- * the temple's, never ours), no response-time promise we cannot measure.
+ * 2026-11-21 (P1): priced packages print the car for the whole trip (data/package-prices.ts);
+ * the hotel is still quoted by class. 🔴 No darshan arrangement of any kind (that is the
+ * temple's, never ours), no response-time promise we cannot measure.
  */
 
 type B = { hi: string; en: string };
@@ -15,8 +17,8 @@ export const PACKAGE_FAQS: Array<{ q: B; a: B }> = [
   {
     q: { hi: 'इस पैकेज का खर्च कितना है?', en: 'How much does this package cost?' },
     a: {
-      hi: 'खर्च लोगों की संख्या, गाड़ी (सेडान, SUV या टेम्पो ट्रैवलर), होटल की श्रेणी और यात्रा की तारीख पर निर्भर है, इसलिए एक तय दाम नहीं लिखा है। फ़ॉर्म में ये जानकारी भरें — आपकी यात्रा के हिसाब से दाम कॉल पर बताया जाता है।',
-      en: 'It depends on the number of travellers, the vehicle (sedan, SUV or tempo traveller), the hotel category and your dates, so there is no single printed price. Fill these in the form and the rate for your trip is shared on the call.',
+      hi: 'पैकेज पेज पर स्टैंडर्ड, डीलक्स और सुपर डीलक्स — तीनों का लगभग प्रति व्यक्ति दाम लिखा है: होटल, ड्राइवर सहित गाड़ी, टोल और पार्किंग शामिल। लोगों की संख्या बदलें तो दाम वहीं बदल जाता है। पक्का दाम आपकी तारीख और असली होटल देखकर भेजा जाता है; त्योहार की तारीखों पर दाम अधिक होता है। जिस पैकेज पर दाम नहीं लिखा, उसका रेट योजना के साथ भेजा जाता है।',
+      en: 'Each package page shows an approx. per-person price for Standard, Deluxe and Super Deluxe — hotel, car with driver, toll and parking included. Change the number of people and the figure updates there. The firm price is sent for your dates and the actual hotel; festival dates cost more. Packages without a printed price get the rate with the plan.',
     },
   },
   {
@@ -44,7 +46,7 @@ export const PACKAGE_FAQS: Array<{ q: B; a: B }> = [
 
 const STEPS: Array<{ icon: typeof ClipboardList; t: B; d: B }> = [
   { icon: ClipboardList, t: { hi: 'फ़ॉर्म भरें', en: 'Send the form' }, d: { hi: 'तारीख, कितने लोग और कितने दिन — बस इतना।', en: 'Dates, how many people and how many days — that is all.' } },
-  { icon: PhoneCall, t: { hi: 'कॉल पर योजना व दाम', en: 'Plan and rate on a call' }, d: { hi: 'आपकी यात्रा के हिसाब से गाड़ी, ठहरना और दाम तय होते हैं।', en: 'The vehicle, the stay and the rate are set for your trip.' } },
+  { icon: PhoneCall, t: { hi: 'योजना और पूरा रेट', en: 'Plan and full rate' }, d: { hi: 'गाड़ी, होटल और दिन-वार योजना एक रेट में भेजी जाती है। आप सहमत हों तभी बुकिंग।', en: 'Car, hotel and the day plan come in one figure. The booking is made only once you agree.' } },
   { icon: MapPinned, t: { hi: 'यात्रा', en: 'Travel' }, d: { hi: 'तय योजना के साथ उज्जैन और आसपास के दर्शन।', en: 'Ujjain and the nearby temples, on the agreed plan.' } },
 ];
 
@@ -59,6 +61,24 @@ const NOT_INCLUDED: B[] = [
   { hi: 'मंदिर के अंदर की दर्शन व्यवस्था (मंदिर प्रबंधन की)', en: 'Darshan arrangements inside temples (the temple administration’s)' },
   { hi: 'पूजा-सामग्री और दान', en: 'Puja items and offerings' },
   { hi: 'भोजन — जब तक आप रेट में न जुड़वाएँ', en: 'Meals — unless you ask for them in the quote' },
+];
+
+/** What the team handles on the day — the honest answer to rivals' "VIP darshan" pitch (P1). */
+const ON_THE_DAY: B[] = [
+  { hi: 'हर पड़ाव पर ड्राइवर रुककर इंतज़ार करता है — सामान गाड़ी में सुरक्षित रहता है', en: 'The driver waits at every stop — your bags stay in the car' },
+  { hi: 'मंदिर के उस प्रवेश के सबसे पास छोड़ना, जहाँ तक गाड़ी जा सकती है', en: 'Drop at the closest point to the temple entry that vehicles may reach' },
+  { hi: 'दिन का क्रम मंदिरों के प्रकाशित समय (लगभग) के हिसाब से', en: 'The day’s order follows the temples’ published timings (approx.)' },
+  { hi: 'बुज़ुर्गों और बच्चों के लिए कम पैदल वाले पड़ाव पहले, बीच में आराम', en: 'For elders and children: shorter walks first, rest breaks in the plan' },
+  { hi: 'यात्रा से पहले पूरी योजना लिखित में, व्हाट्सऐप पर', en: 'The full plan in writing on WhatsApp before you travel' },
+];
+
+/** Short form of /cancellation-refund-policy/ — keep in step with RefundPage.tsx. */
+const REFUND: B[] = [
+  { hi: 'यात्रा शुरू होने से 48 घंटे या उससे पहले रद्द करें — पूरी राशि वापस', en: 'Cancel 48 hours or more before the trip starts — full refund' },
+  { hi: '24 से 48 घंटे पहले — 50% राशि वापस', en: '24 to 48 hours before — 50% refund' },
+  { hi: '24 घंटे से कम, या तय समय पर न पहुँचने पर — राशि वापस नहीं', en: 'Less than 24 hours, or a no-show — no refund' },
+  { hi: 'होटल की रद्दीकरण शर्तें होटल की होती हैं — भुगतान से पहले बताई जाती हैं', en: 'Hotel cancellation terms are the hotel’s — shared before you pay' },
+  { hi: 'हम सेवा न दे पाएँ, तो पूरी राशि वापस या नई तारीख — आपकी पसंद', en: 'If we cannot provide the service: full refund or a new date — your choice' },
 ];
 
 /** extraFaqs: the package's own questions, shown first (TourPackageDetail puts the same list in FAQPage schema). */
@@ -96,6 +116,28 @@ export function PackageBookingGuide({ locale, extraFaqs = [] }: { locale: Locale
               ))}
             </ul>
           </div>
+        </div>
+      </div>
+
+      <div className="grid gap-6 sm:grid-cols-2">
+        <div className="rounded-2xl border border-cream bg-white p-6 shadow-sm">
+          <h2 className={`flex items-center gap-2 ${h2}`}><HeartHandshake className="h-6 w-6 flex-shrink-0" />{isHi ? 'यात्रा के दिन हम क्या सँभालते हैं' : 'What we handle on the day'}</h2>
+          <ul className="mt-4 space-y-2">
+            {ON_THE_DAY.map((x, i) => (
+              <li key={i} className="flex gap-2 text-sm text-ink-soft"><Check className="mt-0.5 h-4 w-4 flex-shrink-0 text-maroon" />{x[locale]}</li>
+            ))}
+          </ul>
+        </div>
+        <div className="rounded-2xl border border-cream bg-white p-6 shadow-sm">
+          <h2 className={`flex items-center gap-2 ${h2}`}><RotateCcw className="h-6 w-6 flex-shrink-0" />{isHi ? 'रद्द करना और रिफ़ंड' : 'Cancellation and refund'}</h2>
+          <ul className="mt-4 space-y-2">
+            {REFUND.map((x, i) => (
+              <li key={i} className="flex gap-2 text-sm text-ink-soft"><Check className="mt-0.5 h-4 w-4 flex-shrink-0 text-maroon" />{x[locale]}</li>
+            ))}
+          </ul>
+          <Link to={`${isHi ? '/hi' : ''}/cancellation-refund-policy/`} className="mt-4 inline-block text-sm font-semibold text-maroon underline">
+            {isHi ? 'पूरी रिफ़ंड नीति पढ़ें' : 'Read the full refund policy'}
+          </Link>
         </div>
       </div>
 

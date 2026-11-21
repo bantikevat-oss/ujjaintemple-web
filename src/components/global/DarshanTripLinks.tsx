@@ -1,6 +1,12 @@
 import { Link } from 'react-router-dom';
 import { ChevronRight } from 'lucide-react';
 import { useI18n } from '../../i18n';
+import { startingPerPerson } from '../../data/package-prices';
+import { inr } from '../../data/rates';
+
+/* Package-first (Aman 2026-11-21: "package ki hi max enq aaye"): one featured package card above
+   the four cards. The four keep their exact anchors (money-keyword links, 2026-11-13). */
+const FEATURED = '/tour-and-travel-ujjain/ujjain-omkareshwar-package/';
 
 /**
  * "Plan your darshan" money links on informational pages (temple detail, temple index,
@@ -67,6 +73,28 @@ export function DarshanTripLinks({ heading, className = '' }: { heading: { hi: s
       <h2 className={`mt-2 mb-5 font-bold text-maroon ${hi ? 'font-sanskrit text-2xl sm:text-3xl' : 'font-serif text-xl sm:text-2xl'}`}>
         {hi ? heading.hi : heading.en}
       </h2>
+      <Link
+        to={`${prefix}${FEATURED}`}
+        onClick={() => window.gtag?.('event', 'temple_package_click', { to: FEATURED })}
+        className="group mb-4 flex flex-col gap-3 rounded-2xl border-2 border-maroon bg-cream p-5 transition-colors hover:bg-cream-dark sm:flex-row sm:items-center"
+      >
+        <span className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full bg-maroon-900 text-xl text-gold">🛕</span>
+        <div className="flex-1">
+          <h3 className={`flex items-center gap-1 font-bold text-maroon ${hi ? 'font-sanskrit text-xl' : 'font-serif text-lg'}`}>
+            {hi ? 'उज्जैन ओंकारेश्वर टूर पैकेज — 2 दिन' : 'Ujjain Omkareshwar Tour Package — 2 Days'}
+            <ChevronRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+          </h3>
+          <p className="mt-1 text-sm leading-relaxed text-ink-soft">
+            {hi ? 'दो ज्योतिर्लिंग, होटल और ड्राइवर सहित गाड़ी — स्टैंडर्ड, डीलक्स या सुपर डीलक्स।' : 'Two Jyotirlingas, hotel and a car with driver — Standard, Deluxe or Super Deluxe.'}
+          </p>
+        </div>
+        {startingPerPerson('ujjain-omkareshwar-package') && (
+          <span className="flex-shrink-0 rounded-xl bg-maroon px-4 py-2 text-center text-white">
+            <span className="block text-[11px] opacity-80">{hi ? 'प्रति व्यक्ति से' : 'from, per person'}</span>
+            <span className="block font-serif text-xl font-bold">{inr(startingPerPerson('ujjain-omkareshwar-package')!)}</span>
+          </span>
+        )}
+      </Link>
       <div className="grid gap-4 sm:grid-cols-2">
         {CARDS.map((c) => (
           <Link

@@ -9,9 +9,11 @@ import { useI18n } from '../i18n';
 import { articleListByCategory as articlesByCategory, articlePath } from '../data/articles-index';
 import { SITE } from '../lib/site';
 import { breadcrumbSchema, itemListSchema } from '../lib/schemas';
-import { PhoneCall, ChevronDown, CheckCircle2, Clock, BedDouble, MessageCircle } from 'lucide-react';
+import { PhoneCall, ChevronDown, CheckCircle2, Clock, BedDouble, MessageCircle, IndianRupee } from 'lucide-react';
 import { packagesData } from '../data/packages';
 import { PACKAGE_SALES, PACKAGE_HUB_ORDER } from '../data/package-sales';
+import { startingPerPerson, isPerDay } from '../data/package-prices';
+import { inr } from '../data/rates';
 
 export function TourLanding() {
   const { locale } = useI18n();
@@ -169,8 +171,8 @@ export function TourLanding() {
                 </p>
                 <p>
                   {locale === 'hi'
-                    ? 'हर उज्जैन टूर पैकेज में आपकी चुनी श्रेणी का होटल — बजट, स्टैंडर्ड, डीलक्स या प्रीमियम — और पूरी यात्रा के लिए ड्राइवर सहित निजी गाड़ी शामिल होती है। नीचे दी गई योजनाएँ नमूना हैं; मंदिर, दिन और ठहरना आपकी ज़रूरत के हिसाब से तय होते हैं, और होटल व गाड़ी का एक ही रेट आपको भेजा जाता है।'
-                    : 'Every Ujjain tour package comes with a hotel in the class you choose — budget, standard, deluxe or premium — and a private car with driver for the whole trip. The plans below are templates: the temples, the days and the stay are set around you, and you get one rate for the hotel and the car together.'}
+                    ? 'हर उज्जैन टूर पैकेज में आपकी चुनी श्रेणी का होटल — बजट, स्टैंडर्ड, डीलक्स या प्रीमियम — और पूरी यात्रा के लिए ड्राइवर सहित निजी गाड़ी शामिल होती है। नीचे दी गई योजनाएँ नमूना हैं; मंदिर, दिन और ठहरना आपकी ज़रूरत के हिसाब से तय होते हैं, और होटल व गाड़ी का एक ही रेट आपको भेजा जाता है। हर कार्ड पर लगभग प्रति व्यक्ति दाम (3 या अधिक लोग, स्टैंडर्ड होटल) लिखा है; पैकेज खोलकर डीलक्स और सुपर डीलक्स का दाम भी देखें।'
+                    : 'Every Ujjain tour package comes with a hotel in the class you choose — budget, standard, deluxe or premium — and a private car with driver for the whole trip. The plans below are templates: the temples, the days and the stay are set around you, and you get one rate for the hotel and the car together. Each card shows an approx. per-person price (3 or more people, standard hotel); open a package for the Deluxe and Super Deluxe figures.'}
                 </p>
               </div>
             </div>
@@ -204,6 +206,13 @@ export function TourLanding() {
                       <div className="mb-4 space-y-1.5 text-sm text-ink">
                         <p className="flex items-center gap-2"><Clock className="h-4 w-4 flex-shrink-0 text-saffron-700" />{PACKAGE_SALES[pkg.slug].duration[locale]}</p>
                         <p className="flex items-center gap-2"><BedDouble className="h-4 w-4 flex-shrink-0 text-saffron-700" />{PACKAGE_SALES[pkg.slug].stay[locale]}</p>
+                        {startingPerPerson(pkg.slug) && (
+                          <p className="flex items-center gap-2 font-semibold text-maroon"><IndianRupee className="h-4 w-4 flex-shrink-0 text-saffron-700" />
+                            {locale === 'hi'
+                              ? `${inr(startingPerPerson(pkg.slug)!)} प्रति व्यक्ति से${isPerDay(pkg.slug) ? ' · हर दिन' : ''} · होटल + गाड़ी`
+                              : `From ${inr(startingPerPerson(pkg.slug)!)} per person${isPerDay(pkg.slug) ? ' · per day' : ''} · hotel + car`}
+                          </p>
+                        )}
                       </div>
                     )}
                     <p className="text-ink-soft mb-8 text-sm sm:text-base line-clamp-3 flex-1">

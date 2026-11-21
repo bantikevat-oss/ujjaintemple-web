@@ -384,14 +384,15 @@ export function ArticleDetail({ category, slug }: Props) {
               {/* ── KEY STATS STRIP ── */}
               {statsData && <ArticleStatsStrip stats={statsData} />}
 
+              {/* ── PACKAGE STRIP — trip planners reading a cab or guide page (2026-11-03). Above the
+                  cab widget since 2026-11-21 (Aman: "package ki hi max enq aaye"). ── */}
+              {(article.category === 'tour' || article.category === 'transport') && (
+                <PackageStrip source={`${article.category}/${article.slug}`} />
+              )}
+
               {/* ── CAB BOOKING — above the body, so the fixed fare is the first answer ── */}
               {article.category === 'transport' && BOOKING_PRESET_BY_SLUG[article.slug] && (
                 <CabBookingWidget locale={locale} source={`transport/${article.slug}`} preset={BOOKING_PRESET_BY_SLUG[article.slug]} />
-              )}
-
-              {/* ── PACKAGE STRIP — trip planners reading a cab or guide page (2026-11-03) ── */}
-              {(article.category === 'tour' || article.category === 'transport') && (
-                <PackageStrip source={`${article.category}/${article.slug}`} />
               )}
 
               {/* ── SIMHASTHA HUB STRIP — consolidates the head term on /simhastha-2028/ (2026-11-03) ── */}

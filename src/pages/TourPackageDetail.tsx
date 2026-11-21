@@ -1,4 +1,5 @@
-﻿import { EnquireButton } from '../components/global/EnquireButton';
+﻿import { useState } from 'react';
+import { EnquireButton } from '../components/global/EnquireButton';
 import { Link } from 'react-router-dom';
 import { Layout } from '../components/global/Layout';
 import { SEOHead } from '../components/global/SEOHead';
@@ -21,11 +22,16 @@ import { breadcrumbSchema, faqSchema, touristTripSchema } from '../lib/schemas';
 import { PackageBookingGuide, PACKAGE_FAQS } from '../components/global/PackageBookingGuide';
 import { PhoneCall, Clock, BedDouble, Car, Users, MapPin, Hotel, MessageCircle } from 'lucide-react';
 import { NotFound } from './NotFound';
+import { PackagePriceCard } from '../components/global/PackagePriceCard';
+import { startingPerPerson, isPerDay, STARTING_PEOPLE, type HotelTier } from '../data/package-prices';
+import { inr } from '../data/rates';
 
 export function TourPackageDetail({ slug }: { slug: string }) {
   const { locale } = useI18n();
   const prefix = locale === 'en' ? '' : '/hi';
   const pkg = getPackageBySlug(slug);
+  const [summary, setSummary] = useState('');
+  const [preset, setPreset] = useState<{ people: string; tier: HotelTier | '' }>({ people: '', tier: '' });
 
   if (!pkg) {
     return <NotFound />;
@@ -41,6 +47,12 @@ export function TourPackageDetail({ slug }: { slug: string }) {
   const seoTitle = sales?.seoTitle ? sales.seoTitle[locale] : `${title} | Ujjain Tour Packages`;
   const metaDescription = sales?.metaDescription ? sales.metaDescription[locale] : descriptionText;
   const packageFaqs = sales?.faqs ?? [];
+  const from = startingPerPerson(slug);
+  const reserve = (line: string, people: string, tier: HotelTier) => {
+    setSummary(line);
+    setPreset({ people, tier });
+    document.getElementById('package-form')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
   const glance = sales
     ? [
         { icon: Clock, label: isHi ? 'अवधि' : 'Duration', value: sales.duration[locale] },
@@ -71,6 +83,8 @@ export function TourPackageDetail({ slug }: { slug: string }) {
           image: pkg.heroImage,
           touristType: sales ? sales.idealFor[locale] : (isHi ? 'तीर्थयात्री' : 'Pilgrims'),
           days: pkg.itinerary.map((d) => d.dayTitle[locale]),
+          fromPrice: from ?? undefined,
+          priceNote: from ? (isHi ? `प्रति व्यक्ति, ${STARTING_PEOPLE} या अधिक लोग साथ, स्टैंडर्ड होटल और गाड़ी सहित, लगभग${isPerDay(slug) ? ', हर दिन' : ''}` : `Per person, ${STARTING_PEOPLE} or more travelling together, standard hotel and car included, approx.${isPerDay(slug) ? ', per day' : ''}`) : undefined,
         })]}
       />
       <Layout>
@@ -138,8 +152,11 @@ export function TourPackageDetail({ slug }: { slug: string }) {
                 </div>
               )}
 
-              {/* Hotel class — the question a package buyer has before the price (rates stay on the call). */}
-              {sales && (
+              {/* Price + calculator (P1, 2026-11-21) — car only until the Lagat sheet has hotel rates. */}
+              {from && <PackagePriceCard slug={slug} locale={locale} onReserve={reserve} />}
+
+              {/* Hotel class — only where the package has no printed price. */}
+              {sales && !from && (
                 <div className="rounded-2xl border-2 border-gold bg-cream p-6 sm:p-8">
                   <p className="flex items-center gap-2 font-semibold text-maroon">
                     <Hotel className="h-5 w-5" /> {isHi ? 'एक ही यात्रा, हर होटल श्रेणी का रेट' : 'One trip, a rate for every hotel class'}
@@ -199,11 +216,16 @@ export function TourPackageDetail({ slug }: { slug: string }) {
 
             {/* RIGHT COLUMN: BOOKING FORM */}
             <div className="lg:col-span-1">
-              <div className="sticky top-24 bg-white rounded-2xl shadow-xl border border-cream-dark p-6 sm:p-8">
-                <h3 className="font-serif text-2xl font-bold text-maroon mb-6 text-center border-b-2 border-saffron pb-4 inline-block w-full">
-                  {isHi ? 'इस पैकेज का रेट मँगाएँ' : 'Get this package priced'}
+              <div id="package-form" className="sticky top-24 scroll-mt-24 bg-white rounded-2xl shadow-xl border border-cream-dark p-6 sm:p-8">
+                <h3 className="font-serif text-2xl font-bold text-maroon mb-2 text-center">
+                  {from ? (isHi ? 'यह पैकेज आरक्षित करें' : 'Reserve this package') : (isHi ? 'इस पैकेज का रेट मँगाएँ' : 'Get this package priced')}
                 </h3>
-                <LeadForm variant="card" defaultService={GROUP_SLUGS.has(slug) ? 'group' : 'tour'} sourcePage={slug} askStay />
+                <p className="mb-6 border-b-2 border-saffron pb-4 text-center text-sm text-ink-soft">
+                  {from
+                    ? (isHi ? `${inr(from)} प्रति व्यक्ति से · अभी कोई अग्रिम नहीं` : `From ${inr(from)} per person · no advance now`)
+                    : (isHi ? 'तारीख और लोग बताएँ — योजना के साथ रेट भेजा जाएगा' : 'Share dates and group size — the rate comes with the plan')}
+                </p>
+                <LeadForm variant="card" defaultService={GROUP_SLUGS.has(slug) ? 'group' : 'tour'} sourcePage={slug} askStay compact summary={summary} packageSlug={from ? slug : ''} presetPeople={preset.people} presetTier={preset.tier} />
               </div>
             </div>
 

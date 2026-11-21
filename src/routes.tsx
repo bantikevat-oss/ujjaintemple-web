@@ -180,6 +180,13 @@ function buildLocaleRoutes(locale: Locale, basePath: string): RouteRecord[] {
     },
     },
     {
+      path: `${basePath}tour-and-travel-ujjain/indore-ujjain-omkareshwar-2-days/`,
+      lazy: async () => {
+      const mod = await import('./pages/CommerceRoute');
+      return { Component: locale === 'hi' ? mod.TourPackageHi : mod.TourPackageEn };
+    },
+    },
+    {
       path: `${basePath}tour-and-travel-ujjain/ujjain-omkareshwar-maheshwar-mandu-4-days/`,
       lazy: async () => {
       const mod = await import('./pages/CommerceRoute');

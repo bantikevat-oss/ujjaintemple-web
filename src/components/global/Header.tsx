@@ -236,6 +236,14 @@ export function Header() {
               </a>
             </li>
           )}
+          {/* Package-first (2026-11-21): with calls off, the header button is the tour packages. */}
+          {noCall && (
+            <li className="ml-1 xl:ml-2">
+              <Link to={`${prefix}/tour-and-travel-ujjain/`} onClick={() => window.gtag?.('event', 'header_package_click')} className="btn-call !py-2 !px-3 xl:!px-4 text-sm flex items-center gap-2 whitespace-nowrap">
+                {locale === 'hi' ? 'टूर पैकेज' : 'Tour Packages'}
+              </Link>
+            </li>
+          )}
           <li className="ml-1 xl:ml-2">
             <Link to={`${altPrefix}/`} className="text-xs font-semibold text-link hover:underline bg-cream-light px-2 py-1 rounded" aria-label="Switch language">
               {t('lang.switchTo')}
@@ -261,7 +269,11 @@ export function Header() {
               <MobileNavItem key={idx} item={item} prefix={prefix} locale={locale as 'hi' | 'en'} t={t} closeMenu={() => setOpen(false)} />
             ))}
             <div className="pt-4 mt-2 border-t border-cream-dark flex justify-between items-center">
-              {noCall ? <span /> : (
+              {noCall ? (
+                <Link to={`${prefix}/tour-and-travel-ujjain/`} className="btn-call !py-2 !px-4 text-sm inline-flex items-center gap-2" onClick={() => setOpen(false)}>
+                  {locale === 'hi' ? 'टूर पैकेज' : 'Tour Packages'}
+                </Link>
+              ) : (
                 <a href={`${SITE.phoneTel}`} className="btn-call !py-2 !px-4 text-sm inline-flex items-center gap-2">
                   <Phone className="h-4 w-4" /> {locale === 'hi' ? 'कॉल करें' : 'Call Now'}
                 </a>

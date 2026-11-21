@@ -1,9 +1,21 @@
-import { useState, FormEvent } from 'react';
+import { useEffect, useState, FormEvent, type ReactNode } from 'react';
 import { Phone, Send } from 'lucide-react';
 import { useI18n } from '../../i18n';
 import { SITE } from '../../lib/site';
 import { useNoCall } from '../../lib/noPhone';
 import { TripShapeFields } from './TripShapeFields';
+import { HOTEL_TIERS, perPerson, tiersFor, type HotelTier } from '../../data/package-prices';
+import { inr } from '../../data/rates';
+
+/* Package form (compact): exact head-count + hotel tier on top, so the estimate can be shown the
+   moment the enquiry is sent (Aman 2026-11-21: "jab koi enq kare to usko apne per person cost tabhi
+   bta de"). lead.php keeps its whitelists — the exact count and tier ride as `travellers` bucket /
+   `stay` value, and the estimate itself goes first in `message`. */
+const FORM_PEOPLE = ['1', '2', '3', '4', '5', '6', '7', '8-9', '10+'] as const;
+const bucket = (p: string) => (p === '' ? '' : p === '10+' ? '10+' : p === '8-9' ? '6-9' : Number(p) <= 2 ? '1-2' : Number(p) <= 5 ? '3-5' : '6-9');
+type TierPick = HotelTier | 'none' | '';
+const stayValue = (t: TierPick) => (t === '' ? '' : t === 'none' ? 'none' : HOTEL_TIERS[t].stay);
+type Estimate = { n: number; rows: Array<{ tier: HotelTier; pp: number }>; pick: TierPick };
 
 interface Props {
   defaultService?: 'darshanPlan' | 'hotel' | 'transport' | 'tour' | 'group' | 'simhastha' | 'cab';
@@ -11,9 +23,27 @@ interface Props {
   sourcePage?: string;
   /** Show the hotel-class question (package pages). */
   askStay?: boolean;
+  /**
+   * Package pages (P1, 2026-11-21): name, phone, date and group size on top, everything else
+   * behind "Add details". The competitor read found UT asking 10 fields where rivals ask 3–4.
+   */
+  compact?: boolean;
+  /** One line put first in `message` — the car and figure the visitor picked on the page. */
+  summary?: string;
+  /** Package slug: enables the instant per-person estimate after submit. */
+  packageSlug?: string;
+  /** Pre-fill from the price card's Reserve button. */
+  presetPeople?: string;
+  presetTier?: HotelTier | '';
 }
 
-export function LeadForm({ defaultService = 'hotel', variant = 'card', sourcePage = '', askStay = false }: Props) {
+export function LeadForm({ defaultService = 'hotel', variant = 'card', sourcePage = '', askStay = false, compact = false, summary = '', packageSlug = '', presetPeople = '', presetTier = '' }: Props) {
+  const [people, setPeople] = useState<string>('');
+  const [tier, setTier] = useState<TierPick>('');
+  const [estimate, setEstimate] = useState<Estimate | null>(null);
+  useEffect(() => { if (presetPeople && presetPeople !== '8+') setPeople(presetPeople); }, [presetPeople]);
+  useEffect(() => { if (presetTier) setTier(presetTier); }, [presetTier]);
+  const tierOptions: TierPick[] = packageSlug ? [...tiersFor(packageSlug), 'none'] : ['standard', 'deluxe', 'superdeluxe', 'none'];
   const { t, locale } = useI18n();
   const noCall = useNoCall();
   const [status, setStatus] = useState<'idle' | 'sending' | 'success' | 'error'>('idle');
@@ -24,14 +54,38 @@ export function LeadForm({ defaultService = 'hotel', variant = 'card', sourcePag
     const data = new FormData(e.currentTarget);
     data.append('sourcePage', sourcePage);
     data.append('locale', locale);
+    let est: Estimate | null = null;
+    if (compact) {
+      if (people) data.set('travellers', bucket(people));
+      if (tier) data.set('stay', stayValue(tier));
+      const n = Number(people);
+      if (packageSlug && n >= 1 && n <= 7) {
+        const rows = tiersFor(packageSlug).flatMap((t) => { const pp = perPerson(packageSlug, n, t); return pp ? [{ tier: t, pp }] : []; });
+        if (rows.length) est = { n, rows, pick: tier };
+      }
+    }
+    const head = [
+      summary,
+      compact && people ? `People: ${people}` : '',
+      compact && tier ? `Tier: ${tier === 'none' ? 'no hotel' : HOTEL_TIERS[tier].t.en}` : '',
+      est ? `Estimate shown (approx., per person): ${est.rows.map((r) => `${HOTEL_TIERS[r.tier].t.en} ${inr(r.pp)}`).join(' / ')}` : '',
+    ].filter(Boolean).join(' · ');
+    if (head) {
+      const typed = String(data.get('message') || '').trim();
+      data.set('message', typed ? `${head} · ${typed}` : head);
+    }
     try {
       const res = await fetch('/api/lead.php', { method: 'POST', body: data });
       if (!res.ok) throw new Error('submit failed');
       setStatus('success');
+      setEstimate(est);
       (e.target as HTMLFormElement).reset();
       // Form submits were invisible to GA4 until 2026-10-16 (only tel:/wa.me clicks counted).
       window.gtag?.('event', 'generate_lead', {
-        form_id: 'lead_form',
+        form_id: compact ? 'package_form' : 'lead_form',
+        has_summary: summary ? 'yes' : 'no',
+        estimate_shown: est ? 'yes' : 'no',
+        tier: tier || 'none_given',
         trip_shape: String(data.get('tripShape') || 'none'),
         group_size: String(data.get('travellers') || 'unknown'),
         stay: String(data.get('stay') || 'none_given'),
@@ -64,9 +118,10 @@ export function LeadForm({ defaultService = 'hotel', variant = 'card', sourcePag
       </div>
 
       {status === 'success' ? (
+        estimate ? <EstimatePanel est={estimate} isHi={locale === 'hi'} /> : (
         <div className="rounded-md bg-cream p-4 text-center text-maroon font-semibold">
           {t('form.success')}
-        </div>
+        </div>)
       ) : (
         <form onSubmit={onSubmit} className="space-y-3">
           {/* Honeypot — matches the `website` check in api/lead.php. */}
@@ -99,7 +154,31 @@ export function LeadForm({ defaultService = 'hotel', variant = 'card', sourcePag
             <input id="lf-date" name="travelDate" type="date"
               className="w-full rounded-md border border-cream-dark px-3 py-2 focus:border-maroon focus:outline-none focus:ring-1 focus:ring-maroon" />
           </div>
-          <TripShapeFields idPrefix="lf" askStay={askStay} />
+          {compact && (
+            <div className="grid grid-cols-2 gap-3">
+              <div>
+                <label className="block text-sm font-medium text-ink-soft mb-1" htmlFor="lf-people">{locale === 'hi' ? 'कितने लोग?' : 'How many people?'}</label>
+                <select id="lf-people" value={people} onChange={(e) => setPeople(e.target.value)}
+                  className="w-full rounded-md border border-cream-dark bg-white px-3 py-2 focus:border-maroon focus:outline-none focus:ring-1 focus:ring-maroon">
+                  <option value="">{locale === 'hi' ? 'चुनें' : 'Select'}</option>
+                  {FORM_PEOPLE.map((o) => <option key={o} value={o}>{o}</option>)}
+                </select>
+              </div>
+              <div>
+                <label className="block text-sm font-medium text-ink-soft mb-1" htmlFor="lf-tier">{locale === 'hi' ? 'होटल' : 'Hotel'}</label>
+                <select id="lf-tier" value={tier} onChange={(e) => setTier(e.target.value as TierPick)}
+                  className="w-full rounded-md border border-cream-dark bg-white px-3 py-2 focus:border-maroon focus:outline-none focus:ring-1 focus:ring-maroon">
+                  <option value="">{locale === 'hi' ? 'चुनें' : 'Select'}</option>
+                  {tierOptions.map((o) => <option key={o} value={o}>{o === 'none' ? (locale === 'hi' ? 'होटल नहीं चाहिए' : 'No hotel') : o ? HOTEL_TIERS[o].t[locale === 'hi' ? 'hi' : 'en'] : ''}</option>)}
+                </select>
+              </div>
+            </div>
+          )}
+          {summary && (
+            <p className="rounded-md bg-cream px-3 py-2 text-sm text-maroon">{summary}</p>
+          )}
+          <MoreFields compact={compact} label={locale === 'hi' ? 'और जानकारी जोड़ें (वैकल्पिक)' : 'Add details (optional)'}>
+          <TripShapeFields idPrefix="lf" askStay={askStay && !compact} hidePeople={compact} />
           <div>
             <label className="block text-sm font-medium text-ink-soft mb-1" htmlFor="lf-service">{t('form.service')}</label>
             <select id="lf-service" name="service" defaultValue={defaultService}
@@ -117,6 +196,7 @@ export function LeadForm({ defaultService = 'hotel', variant = 'card', sourcePag
               className="w-full rounded-md border border-cream-dark px-3 py-2 focus:border-maroon focus:outline-none focus:ring-1 focus:ring-maroon"
               placeholder={locale === 'hi' ? 'कितने लोग, कब, क्या चाहिए' : 'Travelers count, dates, requirements'} />
           </div>
+          </MoreFields>
           <button type="submit" disabled={status === 'sending'} className="btn-call w-full">
             <Send className="h-4 w-4" />
             {status === 'sending' ? '...' : t('form.submit')}
@@ -124,6 +204,40 @@ export function LeadForm({ defaultService = 'hotel', variant = 'card', sourcePag
           {status === 'error' && <p className="text-sm text-maroon text-center">{t('form.error')}</p>}
         </form>
       )}
+    </div>
+  );
+}
+
+/** Compact forms fold the optional fields away; the full form shows them as before. */
+function MoreFields({ compact, label, children }: { compact: boolean; label: string; children: ReactNode }) {
+  if (!compact) return <>{children}</>;
+  return (
+    <details className="group rounded-md border border-cream-dark px-3 py-2">
+      <summary className="cursor-pointer text-sm font-semibold text-maroon">{label}</summary>
+      <div className="mt-3 space-y-3">{children}</div>
+    </details>
+  );
+}
+
+/** Shown in place of the form after a package enquiry — the approx. per-person figure, at once. */
+function EstimatePanel({ est, isHi }: { est: Estimate; isHi: boolean }) {
+  return (
+    <div className="rounded-md bg-cream p-4 text-ink">
+      <p className="font-semibold text-maroon">{isHi ? 'धन्यवाद — आपकी पूछताछ मिल गई।' : 'Thank you — your enquiry has reached us.'}</p>
+      <p className="mt-2 text-sm">{isHi ? `${est.n} लोगों के लिए लगभग दाम, प्रति व्यक्ति:` : `Approx. price for ${est.n} ${est.n > 1 ? 'people' : 'person'}, per person:`}</p>
+      <ul className="mt-2 space-y-1.5">
+        {est.rows.map((r) => (
+          <li key={r.tier} className={`flex items-center justify-between rounded px-3 py-2 text-sm ${est.pick === r.tier ? 'bg-white font-semibold ring-1 ring-maroon' : 'bg-white/60'}`}>
+            <span>{HOTEL_TIERS[r.tier].t[isHi ? 'hi' : 'en']}</span>
+            <span>{inr(r.pp)} <span className="text-xs font-normal text-ink-soft">({isHi ? 'कुल' : 'total'} {inr(r.pp * est.n)})</span></span>
+          </li>
+        ))}
+      </ul>
+      <p className="mt-3 text-xs text-ink-soft">
+        {isHi
+          ? 'यह लगभग दाम है। टीम आपकी तारीख और असली होटल देखकर पक्का दाम व्हाट्सऐप पर भेजेगी। त्योहार की तारीखों पर दाम अधिक हो सकता है।'
+          : 'This is an approx. figure. The team will send the firm price for your dates and the actual hotel on WhatsApp. Festival dates can cost more.'}
+      </p>
     </div>
   );
 }

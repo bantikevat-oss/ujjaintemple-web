@@ -38,6 +38,8 @@ interface Props {
   compact?: boolean;
   /** Ask the hotel class (package pages). Deluxe / premium marks the lead PREMIUM in lead.php. */
   askStay?: boolean;
+  /** The host form already asks group size above the fold (LeadForm compact, package pages). */
+  hidePeople?: boolean;
 }
 
 /*
@@ -53,7 +55,7 @@ export const STAYS = [
   { value: 'none',     hi: 'होटल नहीं चाहिए',     en: 'No hotel needed' },
 ] as const;
 
-export function TripShapeFields({ idPrefix, compact = false, askStay = false }: Props) {
+export function TripShapeFields({ idPrefix, compact = false, askStay = false, hidePeople = false }: Props) {
   const { locale } = useI18n();
   const isHi = locale === 'hi';
   const label = 'mb-1 block text-sm font-medium text-ink-soft';
@@ -83,7 +85,7 @@ export function TripShapeFields({ idPrefix, compact = false, askStay = false }: 
       </fieldset>
 
       <div className={compact ? '' : 'grid gap-3 sm:grid-cols-2'}>
-        <div>
+        {!hidePeople && <div>
           <label className={label} htmlFor={`${idPrefix}-people`}>
             {isHi ? 'कितने लोग?' : 'How many people?'} {optional}
           </label>
@@ -93,7 +95,7 @@ export function TripShapeFields({ idPrefix, compact = false, askStay = false }: 
               <option key={t.value} value={t.value}>{isHi ? t.hi : t.en}</option>
             ))}
           </select>
-        </div>
+        </div>}
 
         {!compact && (
           <div>

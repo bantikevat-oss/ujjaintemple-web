@@ -383,8 +383,13 @@ export function taxiServiceSchema(route?: { name: string; description: string; u
  * A tour package as a TouristTrip (2026-11-03). No `offers`: rates are given on the call, and
  * an Offer without a price would be a claim we do not print anywhere on the page.
  */
-export function touristTripSchema(t: { name: string; description: string; url: string; image: string; touristType: string; days: string[] }) {
+export function touristTripSchema(t: { name: string; description: string; url: string; image: string; touristType: string; days: string[]; fromPrice?: number; priceNote?: string }) {
+  // offers only where the page prints the same figure (package-prices.ts) — car for the whole trip.
+  const offers = t.fromPrice
+    ? { offers: { '@type': 'Offer', price: t.fromPrice, priceCurrency: 'INR', url: t.url, description: t.priceNote, availability: 'https://schema.org/InStock' } }
+    : {};
   return {
+    ...offers,
     '@context': 'https://schema.org',
     '@type': 'TouristTrip',
     name: t.name,

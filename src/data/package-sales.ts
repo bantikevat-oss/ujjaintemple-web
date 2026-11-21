@@ -10,7 +10,8 @@ import { Bilingual } from '../lib/types';
  * The pages showed a day plan and a form, nothing else: no duration, no stay, nothing saying
  * "hotel + car in one quote", and the 1-day package was titled "Taxi Tour Package".
  *
- * 🔴 Still no price — rates are confirmed on the call (Aman, 2026-10-16) — and no darshan
+ * Price: since 2026-11-21 (P1, Aman "Haan, P1 bana do") priced packages print the car for the
+ * whole trip from data/package-prices.ts; the hotel is still quoted by class. No darshan
  * arrangement of any kind. The hotel classes are the ones "Package banao" prices in
  * (/panel/quotes.php: budget · standard · deluxe · premium).
  *
@@ -30,6 +31,39 @@ export interface PackageSales {
 }
 
 export const PACKAGE_SALES: Record<string, PackageSales> = {
+  'indore-ujjain-omkareshwar-2-days': {
+    seoTitle: {
+      hi: 'इंदौर से उज्जैन ओंकारेश्वर टूर पैकेज — 2 दिन, गाड़ी + होटल',
+      en: 'Ujjain Omkareshwar Tour Package from Indore — 2 Days, Car + Hotel',
+    },
+    metaDescription: {
+      hi: 'इंदौर एयरपोर्ट या स्टेशन से पिकअप, उज्जैन दर्शन, रात उज्जैन में, ओंकारेश्वर दर्शन और इंदौर ड्रॉप। पूरी यात्रा की गाड़ी का दाम पेज पर, होटल आपकी चुनी श्रेणी में।',
+      en: 'Pickup at Indore airport or station, Ujjain darshan, a night in Ujjain, Omkareshwar darshan and an Indore drop. Car price for the whole trip on the page; hotel in the class you pick.',
+    },
+    duration: { hi: '2 दिन / 1 रात', en: '2 days / 1 night' },
+    stay: { hi: '1 रात — उज्जैन में', en: '1 night — in Ujjain' },
+    places: {
+      hi: 'इंदौर पिकअप · महाकालेश्वर · काल भैरव · हरसिद्धि · ओंकारेश्वर · ममलेश्वर · इंदौर ड्रॉप',
+      en: 'Indore pickup · Mahakaleshwar · Kal Bhairav · Harsiddhi · Omkareshwar · Mamleshwar · Indore drop',
+    },
+    idealFor: { hi: 'जो इंदौर तक उड़ान या ट्रेन से आते हैं', en: 'Travellers arriving in Indore by flight or train' },
+    faqs: [
+      {
+        q: { hi: 'इंदौर एयरपोर्ट से उज्जैन कितनी दूर है?', en: 'How far is Ujjain from Indore airport?' },
+        a: {
+          hi: 'लगभग 55 किमी — सड़क से लगभग 1 से 1.5 घंटे। ओंकारेश्वर से इंदौर लगभग 80 किमी है, इसलिए दूसरे दिन शाम की उड़ान या ट्रेन पकड़ी जा सकती है।',
+          en: 'About 55 km — approx. 1 to 1.5 hours by road. Omkareshwar to Indore is about 80 km, so an evening flight or train on day two works.',
+        },
+      },
+      {
+        q: { hi: 'क्या रात इंदौर में रुक सकते हैं?', en: 'Can we stay the night in Indore instead?' },
+        a: {
+          hi: 'हाँ। फ़ॉर्म में बता दें — रात इंदौर में होने पर गाड़ी का रूट और रेट उसी हिसाब से बनेगा।',
+          en: 'Yes. Mention it in the form — with the night in Indore the car route and rate are worked out that way.',
+        },
+      },
+    ],
+  },
   'ujjain-darshan-package': {
     seoTitle: {
       hi: 'उज्जैन दर्शन टूर पैकेज — 1 दिन, निजी गाड़ी सहित',
@@ -191,6 +225,7 @@ export const PACKAGE_SALES: Record<string, PackageSales> = {
 /** Order of the cards on /tour-and-travel-ujjain/ — the hotel-and-car trips first. */
 export const PACKAGE_HUB_ORDER = [
   'ujjain-omkareshwar-package',
+  'indore-ujjain-omkareshwar-2-days',
   'ujjain-3-day-package',
   'ujjain-omkareshwar-maheshwar-mandu-4-days',
   'ujjain-premium-tour-package',

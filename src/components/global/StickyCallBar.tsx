@@ -1,4 +1,6 @@
-import { Phone, MessageCircle, Share2 } from 'lucide-react';
+import { Phone, MessageCircle, Share2, Map } from 'lucide-react';
+import { Link, useLocation } from 'react-router-dom';
+import { startingPerPerson } from '../../data/package-prices';
 import { useI18n } from '../../i18n';
 import { SITE } from '../../lib/site';
 import { openWhatsAppGate } from './WhatsAppGate';
@@ -14,6 +16,11 @@ export function StickyCallBar() {
   const noPhone = useNoPhone();
   // 2026-11-13: calls off site-wide (lib/noPhone.ts CALLS_OFF) — the bar keeps WhatsApp (gated lead) + Share.
   const noCall = useNoCall();
+  const { pathname } = useLocation();
+  // Package-first (Aman 2026-11-21: "package ki hi max enq aaye"): with calls off, the gold slot
+  // is the tour packages — on a priced package page it jumps to that page's price block.
+  const pkgSlug = pathname.match(/tour-and-travel-ujjain\/([^/]+)\/?$/)?.[1] ?? '';
+  const onPricedPackage = Boolean(pkgSlug && startingPerPerson(pkgSlug));
   // Informational pages: no call, no WhatsApp (lib/noPhone.ts) — a bar with only "share" is noise.
   if (noPhone) return null;
 
@@ -52,6 +59,25 @@ export function StickyCallBar() {
             <span>{locale === 'hi' ? 'कॉल करें' : 'Call'}</span>
           </a>
         )}
+        {noCall && (onPricedPackage ? (
+          <a
+            href="#package-price"
+            onClick={() => window.gtag?.('event', 'sticky_package_click', { to: 'price', page: pathname })}
+            className="flex flex-1 items-center justify-center gap-1.5 rounded-md bg-gold py-2.5 text-sm font-bold text-maroon-900 shadow-md transition-transform active:scale-95"
+          >
+            <Map className="h-4 w-4" />
+            <span>{locale === 'hi' ? 'दाम देखें' : 'See price'}</span>
+          </a>
+        ) : (
+          <Link
+            to={`${locale === 'hi' ? '/hi' : ''}/tour-and-travel-ujjain/`}
+            onClick={() => window.gtag?.('event', 'sticky_package_click', { to: 'hub', page: pathname })}
+            className="flex flex-1 items-center justify-center gap-1.5 rounded-md bg-gold py-2.5 text-sm font-bold text-maroon-900 shadow-md transition-transform active:scale-95"
+          >
+            <Map className="h-4 w-4" />
+            <span>{locale === 'hi' ? 'टूर पैकेज' : 'Tour packages'}</span>
+          </Link>
+        ))}
         <button
           type="button"
           onClick={() => openWhatsAppGate({ sourcePage: typeof window !== 'undefined' ? window.location.pathname : '' })}
