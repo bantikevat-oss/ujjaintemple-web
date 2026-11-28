@@ -113,6 +113,16 @@ export function DarshanTripLinks({ heading, className = '' }: { heading: { hi: s
           </Link>
         ))}
       </div>
+      {/* 2026-11-28: "ujjain to indore taxi" sits at ~43 and its page had 6 in-content links
+          (after this block went live on 11-13 the Omkareshwar taxi cluster moved 56 → 14, though Google
+          ranks the -cab page for it, not -taxi). One text link, exact anchor. */}
+      <p className="mt-4 text-sm text-ink-soft">
+        {hi ? 'इंदौर शहर या एयरपोर्ट जाना है? ' : 'Heading to Indore or the airport? '}
+        <Link to={`${prefix}/transport-in-ujjain/ujjain-to-indore-taxi/`} className="font-semibold text-maroon underline-offset-2 hover:underline">
+          {hi ? 'उज्जैन से इंदौर टैक्सी' : 'Ujjain to Indore Taxi'}
+        </Link>
+        {' →'}
+      </p>
     </section>
   );
 }

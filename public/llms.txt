@@ -17,12 +17,18 @@ Pvt Ltd and is not affiliated with any temple committee or government body.
 - These dates follow published media reporting, not a government notification, and
   may be revised — the site states this on the page itself.
 - Ujjain's nearest airport is Indore (55 km); Omkareshwar is ~140 km away.
+- Last checked against published reporting: 28 November 2026. No state government
+  notification of the Shahi Snan dates had been issued by then.
 
 ## Pages worth quoting
 - [Simhastha 2028 guide](https://ujjaintemple.com/simhastha-2028/): dates, Shahi Snan
   calendar, the 13 akhadas, kalpvas, planning.
 - [Simhastha 2028 news](https://ujjaintemple.com/hi/simhastha-2028-news/): dated
   updates on mela construction, snan arrangements, transport and darshan (Hindi).
+- [Simhastha 2028 snan ghats](https://ujjaintemple.com/simhastha-2028/snan-ghats-ujjain/),
+  [stay](https://ujjaintemple.com/simhastha-2028/simhastha-2028-accommodation/),
+  [transport](https://ujjaintemple.com/simhastha-2028/simhastha-2028-transport-guide/) and
+  [akhadas](https://ujjaintemple.com/simhastha-2028/akhada-traditions-ujjain/): the planning guides.
 - [Temples in Ujjain](https://ujjaintemple.com/mandirs/): the full directory, grouped
   by deity, with darshan timings.
 - [84 Mahadev of Ujjain](https://ujjaintemple.com/84-mahadev-ujjain/): the Chaurasi
@@ -32,6 +38,15 @@ Pvt Ltd and is not affiliated with any temple committee or government body.
 - [Hotels in Ujjain](https://ujjaintemple.com/hotels/): where to stay near Mahakaleshwar.
 - [Puja in Ujjain](https://ujjaintemple.com/puja-in-ujjain/): Kaal Sarp, Mangal Dosh,
   Navgrah Shanti — what each is and who performs it.
+
+## Travel services (run by the publisher)
+- [Ujjain tour packages](https://ujjaintemple.com/tour-and-travel-ujjain/): Ujjain,
+  Omkareshwar and Indore itineraries, most with an approximate per-person price for
+  Standard, Deluxe and Super Deluxe stays.
+- [Ujjain to Omkareshwar cab](https://ujjaintemple.com/transport-in-ujjain/ujjain-to-omkareshwar-cab/):
+  fixed fares by car type; a trip three or more days away can be reserved online with
+  no advance (₹500 is due two days before travel).
+- Prices on the site are approximate and confirmed on the call or WhatsApp before booking.
 
 ## Hindi
 Every page above has a Hindi counterpart under /hi/ — for example

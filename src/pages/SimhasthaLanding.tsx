@@ -569,8 +569,8 @@ export function SimhasthaLanding() {
 
             <p className="mt-5 text-xs leading-relaxed text-ink-soft">
               {locale === 'hi'
-                ? 'स्थिति (अक्टूबर 2026): मेला अवधि और तीनों शाही स्नान की तिथियाँ प्रकाशित मीडिया रिपोर्ट्स पर आधारित हैं; राज्य शासन की अंतिम अधिसूचना आने पर यह पेज उसी के अनुसार अपडेट होगा।'
-                : 'Status (October 2026): the mela window and the three Shahi Snan dates follow published media reports; this page will follow the state government’s final notification once it is issued.'}
+                ? 'स्थिति (28 नवम्बर 2026 को जाँचा गया): मेला अवधि और तीनों शाही स्नान की तिथियाँ प्रकाशित मीडिया रिपोर्ट्स पर आधारित हैं; राज्य शासन की अंतिम अधिसूचना आने पर यह पेज उसी के अनुसार अपडेट होगा।'
+                : 'Status (checked 28 November 2026): the mela window and the three Shahi Snan dates follow published media reports; this page will follow the state government’s final notification once it is issued.'}
             </p>
 
             <p className="mt-5 rounded-lg border border-gold/40 bg-white/60 px-4 py-3 text-sm leading-relaxed text-ink">
