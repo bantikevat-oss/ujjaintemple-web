@@ -38,8 +38,18 @@ $b['status']     = 'PAID';
 $b['payment_id'] = $paymentId;
 ut_book_append($b);
 
-ut_booking_mail('✅ [BOOKED · ₹' . $b['advance'] . ' PAID] ' . $b['booking_id'] . ' — ' . $b['trip'] . ' · ' . $b['vehicle'] . ' · ' . $b['travel_date'] . ' ' . $b['pickup_time'],
-  $b, 'Advance mil gaya. Gaadi + driver assign karke customer ko WhatsApp par details bhejein. Baaki ₹' . ((int)$b['fare'] - (int)$b['advance']) . ' driver ko cash/UPI.');
+// Promise on the site (Aman, 2026-12-04): confirmed within 1 hour, 10 AM–6 PM IST; paid after
+// 6 PM → by 11 AM next morning; not confirmed → 100% refund. The deadline rides in the subject.
+$nowTs = time();
+$hr = (int)date('G', $nowTs);
+if ($hr >= 10 && $hr < 18)  $confirmBy = date('g:i A', $nowTs + 3600) . ' aaj';
+elseif ($hr < 10)           $confirmBy = '11:00 AM aaj';
+else                        $confirmBy = '11:00 AM kal (' . date('d M', $nowTs + 86400) . ')';
+
+ut_booking_mail('✅ [₹' . $b['advance'] . ' PAID · CONFIRM BY ' . $confirmBy . '] ' . $b['booking_id'] . ' — ' . $b['trip'] . ' · ' . $b['vehicle'] . ' · ' . $b['travel_date'] . ' ' . $b['pickup_time'],
+  $b, 'Advance mil gaya. ' . $confirmBy . ' tak gaadi + driver pakki karke customer ko WhatsApp/call par confirm karein. '
+    . 'Gaadi na mile to Razorpay dashboard se pura ₹' . $b['advance'] . ' refund karein (site par 100% refund ka vaada hai). '
+    . 'Baaki ₹' . ((int)$b['fare'] - (int)$b['advance']) . ' driver ko cash/UPI.');
 
 // CRM: same ingest as lead.php; the team moves it to WON after the trip.
 $cfg = ut_config();

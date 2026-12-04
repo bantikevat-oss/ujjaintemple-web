@@ -19,6 +19,10 @@ const SECTIONS_HI = [
     body: `यात्रा शुरू होने के 48 घंटे या उससे पहले रद्द करने पर पूरी राशि वापस की जाएगी। 24 से 48 घंटे पहले रद्द करने पर 50% राशि वापस की जाएगी। 24 घंटे से कम समय में रद्द करने पर, या तय समय पर न पहुँचने पर, राशि वापस नहीं की जाएगी।`,
   },
   {
+    title: 'ऑनलाइन कैब बुकिंग — पुष्टि या पूरा रिफ़ंड',
+    body: `वेबसाइट पर ₹500 एडवांस देकर की गई कैब बुकिंग की पुष्टि हम 1 घंटे में करते हैं (सुबह 10 से शाम 6 बजे)। शाम 6 बजे के बाद भुगतान होने पर पुष्टि अगली सुबह 11 बजे तक होती है। यदि हम आपकी तारीख़ के लिए गाड़ी पक्की नहीं कर पाते, तो ₹500 की पूरी (100%) राशि वापस की जाती है — इसके लिए आपको कुछ नहीं करना है।`,
+  },
+  {
     title: 'होटल बुकिंग',
     body: `होटल की रद्दीकरण शर्तें हर होटल की अपनी होती हैं। भुगतान से पहले हम उस होटल की शर्तें आपको बता देते हैं। रद्द करने पर होटल जितनी राशि लौटाता है, वह पूरी राशि हम आपको वापस कर देते हैं।`,
   },
@@ -52,6 +56,10 @@ const SECTIONS_EN = [
   {
     title: 'Cabs, taxis and tour packages',
     body: `Cancel 48 hours or more before the trip starts for a full refund. Cancel between 24 and 48 hours before for a 50% refund. Cancellations less than 24 hours before the trip, and no-shows, are not refunded.`,
+  },
+  {
+    title: 'Online cab bookings — confirmed, or a full refund',
+    body: `A cab booked on the website with a ₹500 advance is confirmed by us within 1 hour (10 AM – 6 PM). If you pay after 6 PM, it is confirmed by 11 AM the next morning. If we cannot confirm a car for your date, the full ₹500 (100%) is refunded — you do not need to ask for it.`,
   },
   {
     title: 'Hotel bookings',

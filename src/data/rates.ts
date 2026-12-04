@@ -18,6 +18,13 @@
  *   Market sells 8 hr / 80 km at ₹1,500–2,200 for a sedan; ours gave less for the top of that range.
  *   🔴 Vendor's sheet only prices 7 hr (1,800) — confirm his 8 hr rate before deploy, else the
  *   Dzire margin is ~₹50–300 instead of ~₹300.
+ * 2026-12-04 — Aman's new card (pay-only booking launch), Dzire / Ertiga; Innova unchanged:
+ *   Omkareshwar round + one way 3,600 / 4,000 · local 8 hr 2,000 / 2,500 · full day 2,800 / 3,300 ·
+ *   airport 1,700 / 2,000. Extra km / hour rates left as they were (Aman did not change them).
+ *   Innova (same day): Omkareshwar 6,000 · local 8 hr 4,500 · full day 4,500 · airport 3,000.
+ *   🔴 Innova full day 4,500 = vendor 4,500 → ₹0 margin; and full day = the 8 hr price.
+ *   Aman, told both, kept it: "₹4,500 hi rakho" (2026-12-04). Don't re-flag it as a mistake.
+ *   Margin vs the 10-28 vendor sheet: Omk 400 / 200 · local (7 hr rate) 200 / ~— · full day 300 / ~— · airport ~380 / ~560.
  * - All fares include toll, parking, fuel and the driver's charges.
  */
 
@@ -49,19 +56,19 @@ export const CAB_ROUTES: Record<RouteId, CabRoute> = {
     id: 'omkareshwar-round',
     title: { hi: 'ओंकारेश्वर राउंड ट्रिप', en: 'Omkareshwar round trip' },
     detail: { hi: 'उज्जैन – ओंकारेश्वर – उज्जैन या इंदौर – ओंकारेश्वर – इंदौर', en: 'Ujjain – Omkareshwar – Ujjain, or Indore – Omkareshwar – Indore' },
-    fares: { dzire: 3700, ertiga: 4400, innova: 6300 },
+    fares: { dzire: 3600, ertiga: 4000, innova: 6000 },
   },
   'omkareshwar-oneway': {
     id: 'omkareshwar-oneway',
     title: { hi: 'ओंकारेश्वर वन-वे', en: 'Omkareshwar one way' },
     detail: { hi: 'उज्जैन या इंदौर से ओंकारेश्वर ड्रॉप, या ओंकारेश्वर से उज्जैन / इंदौर', en: 'Drop from Ujjain or Indore to Omkareshwar, or Omkareshwar to Ujjain / Indore' },
-    fares: { dzire: 3700, ertiga: 4400, innova: 6300 },
+    fares: { dzire: 3600, ertiga: 4000, innova: 6000 },
   },
   'ujjain-local': {
     id: 'ujjain-local',
     title: { hi: 'उज्जैन लोकल दर्शन — 8 घंटे', en: 'Ujjain local darshan — 8 hours' },
     detail: { hi: '8 घंटे / 80 किमी — उज्जैन के मंदिर और घाट', en: '8 hours / 80 km — Ujjain temples and ghats' },
-    fares: { dzire: 2100, ertiga: 2500, innova: 4000 },
+    fares: { dzire: 2000, ertiga: 2500, innova: 4500 },
     extra: {
       dzire:  { km: 13, hour: 300 },
       ertiga: { km: 14, hour: 360 },
@@ -72,7 +79,7 @@ export const CAB_ROUTES: Record<RouteId, CabRoute> = {
     id: 'ujjain-fullday',
     title: { hi: 'उज्जैन लोकल दर्शन — पूरा दिन', en: 'Ujjain local darshan — full day' },
     detail: { hi: '12 घंटे / 120 किमी — उज्जैन के मंदिर और घाट', en: '12 hours / 120 km — Ujjain temples and ghats' },
-    fares: { dzire: 2900, ertiga: 3400, innova: 5200 },
+    fares: { dzire: 2800, ertiga: 3300, innova: 4500 },
     extra: {
       dzire:  { km: 13, hour: 300 },
       ertiga: { km: 14, hour: 360 },
@@ -83,7 +90,7 @@ export const CAB_ROUTES: Record<RouteId, CabRoute> = {
     id: 'indore-airport',
     title: { hi: 'इंदौर एयरपोर्ट ↔ उज्जैन', en: 'Indore Airport ↔ Ujjain' },
     detail: { hi: 'एयरपोर्ट पिकअप या ड्रॉप, एक तरफ़', en: 'Airport pickup or drop, one way' },
-    fares: { dzire: 1700, ertiga: 1900, innova: 2700 },
+    fares: { dzire: 1700, ertiga: 2000, innova: 3000 },
   },
 };
 

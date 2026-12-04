@@ -36,7 +36,10 @@ if (mb_strlen($name) < 2)                                          ut_json(400, 
 $digits = ltrim($phone, '+');
 if (!preg_match('/^\+?[0-9]{10,15}$/', $phone) || strlen($digits) < 10) ut_json(400, ['success' => false, 'error' => 'phone']);
 // No same-day bookings (Aman, 2026-10-27): tomorrow onward only.
-if (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $date) || $date <= date('Y-m-d')) ut_json(400, ['success' => false, 'error' => 'date']);
+if (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $date) || $date <= date('Y-m-d')) ut_json(400, ['success' => false, 'error' => 'date', 'fallback' => false]);
+// No same-day trips (Aman, 2026-10-27 + 2026-12-04). After 6 PM IST the team confirms only by 11 AM
+// next morning, so tomorrow is closed too — the widget hides it; this is the server's copy of that rule.
+if ((int)date('G') >= 18 && $date === date('Y-m-d', strtotime('+1 day'))) ut_json(400, ['success' => false, 'error' => 'date', 'fallback' => false]);
 // Time is optional since 2026-10-30 (Aman: the driver fixes it on the phone); old booking links may still send one.
 if ($time !== '' && !preg_match('/^([01]\d|2[0-3]):[0-5]\d$/', $time)) $time = '';
 if (strlen($digits) === 10) $phone = '+91' . $digits;              // bare Indian mobile

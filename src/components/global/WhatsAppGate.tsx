@@ -222,7 +222,7 @@ export function WhatsAppGateHost() {
           <Car className="h-6 w-6 shrink-0 text-maroon" aria-hidden />
           <span className="min-w-0 flex-1">
             <span className="block text-sm font-bold text-maroon">{isHi ? 'कैब बुक करनी है?' : 'Need a cab?'}</span>
-            <span className="block text-xs text-ink-soft">{isHi ? 'नंबर की पुष्टि करें — टीम कॉल करके किराया बताएगी' : 'Verify your mobile — our team calls you with the fare'}</span>
+            <span className="block text-xs text-ink-soft">{isHi ? 'तय किराया देखें और ₹500 एडवांस देकर बुक करें' : 'See the fixed fare and book with a ₹500 advance'}</span>
           </span>
           <ArrowRight className="h-5 w-5 shrink-0 text-maroon" aria-hidden />
         </button>

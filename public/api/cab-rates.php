@@ -6,9 +6,9 @@
  * null = not sold at a fixed price (quoted on call), so it cannot be booked online.
  */
 return [
-  'omkareshwar-round'  => ['dzire' => 3700, 'ertiga' => 4400, 'innova' => 6300],
-  'omkareshwar-oneway' => ['dzire' => 3700, 'ertiga' => 4400, 'innova' => 6300],
-  'ujjain-local'       => ['dzire' => 2100, 'ertiga' => 2500, 'innova' => 4000],
-  'ujjain-fullday'     => ['dzire' => 2900, 'ertiga' => 3400, 'innova' => 5200],
-  'indore-airport'     => ['dzire' => 1700, 'ertiga' => 1900, 'innova' => 2700],
+  'omkareshwar-round'  => ['dzire' => 3600, 'ertiga' => 4000, 'innova' => 6000],
+  'omkareshwar-oneway' => ['dzire' => 3600, 'ertiga' => 4000, 'innova' => 6000],
+  'ujjain-local'       => ['dzire' => 2000, 'ertiga' => 2500, 'innova' => 4500],
+  'ujjain-fullday'     => ['dzire' => 2800, 'ertiga' => 3300, 'innova' => 4500],
+  'indore-airport'     => ['dzire' => 1700, 'ertiga' => 2000, 'innova' => 3000],
 ];
