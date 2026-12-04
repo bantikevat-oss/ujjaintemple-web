@@ -328,7 +328,7 @@ $pdfName = $q ? 'UjjainTemple-' . $q['id'] . '.pdf' : '';
         <li><?= $h($t('किराया ऊपर दी गई यात्रा योजना के लिए तय है।', 'The price is fixed for the plan above.')) ?></li>
         <?php if ($hasAdv): ?>
         <li><?= $h($t(ut_quote_inr($q['advance']) . ' एडवांस देने पर बुकिंग पक्की होती है; बाकी राशि यात्रा के दौरान नकद या UPI में।', 'The booking is confirmed on payment of the ' . ut_quote_inr($q['advance']) . ' advance; the balance is paid during the trip, in cash or by UPI.')) ?></li>
-        <li><?= $h($t('यात्रा से 48 घंटे पहले तक रद्द करने पर पूरा एडवांस वापस।', 'Cancel up to 48 hours before the trip for a full refund of the advance.')) ?></li>
+        <li><?= $h($t('यात्रा से 72 घंटे पहले तक रद्द करने पर पूरा एडवांस वापस।', 'Cancel up to 72 hours before the trip for a full refund of the advance.')) ?></li>
         <?php else: ?>
         <li><?= $h($t('बुकिंग पक्की करने के लिए ' . $PHONE . ' पर कॉल करें या ' . $WA_NUM . ' पर WhatsApp करें।', 'To book, call ' . $PHONE . ' or WhatsApp ' . $WA_NUM . '.')) ?></li>
         <?php endif; ?>

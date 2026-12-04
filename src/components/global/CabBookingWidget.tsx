@@ -608,7 +608,7 @@ export function CabBookingWidget({ locale, source, preset, showTitle = true }: {
     { Icon: Clock, t: hi ? '1 घंटे में पुष्टि' : 'Confirmed within 1 hour',
       d: hi ? 'सुबह 10 से शाम 6 बजे तक। पुष्टि न हो पाए तो ₹500 का 100% रिफ़ंड।' : '10 AM – 6 PM. If we cannot confirm, the ₹500 is refunded in full.' },
     { Icon: ShieldCheck, t: hi ? 'रद्द करने पर पूरा रिफ़ंड' : 'Full refund on cancellation',
-      d: hi ? 'यात्रा से 48 घंटे पहले तक।' : 'Up to 48 hours before the trip.' },
+      d: hi ? 'यात्रा से 72 घंटे पहले तक।' : 'Up to 72 hours before the trip.' },
     { Icon: Building2, t: hi ? 'रजिस्टर्ड कंपनी' : 'A registered company',
       d: hi ? 'ByteFlow Technologies Pvt Ltd · DPIIT पंजीकृत स्टार्टअप' : 'ByteFlow Technologies Pvt Ltd · DPIIT-Registered Startup' },
     { Icon: MessageCircle, t: hi ? 'WhatsApp पर हमसे बात करें' : 'Talk to us on WhatsApp',
@@ -1048,7 +1048,7 @@ export function CabBookingWidget({ locale, source, preset, showTitle = true }: {
                     <li>1. {hi ? `${confirmBy} हमारी टीम गाड़ी पक्की करके WhatsApp / कॉल पर बताएगी।` : `${confirmBy.charAt(0).toUpperCase()}${confirmBy.slice(1)}, our team confirms the car on WhatsApp / call.`}</li>
                     <li>2. {hi ? `गाड़ी पक्की न हो पाए तो ₹${ADVANCE} का 100% रिफ़ंड — उसी दिन शुरू, 5–7 कार्य-दिवस में खाते में।` : `If we cannot confirm, the full ₹${ADVANCE} is refunded — started the same day, in your account in 5–7 working days.`}</li>
                     <li>3. {hi ? 'यात्रा से पहले गाड़ी का नंबर और ड्राइवर का नाम-मोबाइल WhatsApp पर आएगा। पिकअप का समय ड्राइवर फ़ोन पर तय करेगा — बाकी किराया उन्हें दें।' : 'Before the trip, the car number and the driver’s name and mobile come on WhatsApp. The driver fixes the pickup time on the phone — pay the balance to the driver.'}</li>
-                    <li>4. {hi ? 'यात्रा से 48 घंटे पहले तक रद्द करने पर पूरा एडवांस वापस।' : 'Cancel up to 48 hours before the trip for a full refund of the advance.'}</li>
+                    <li>4. {hi ? 'यात्रा से 72 घंटे पहले तक रद्द करने पर पूरा एडवांस वापस।' : 'Cancel up to 72 hours before the trip for a full refund of the advance.'}</li>
                   </ol>
                 </div>
                 <p className="text-[11px] text-ink-mute">UjjainTemple.com · ByteFlow Technologies Pvt Ltd · {hi ? 'कॉल / WhatsApp' : 'Call / WhatsApp'} {SITE.phone}</p>

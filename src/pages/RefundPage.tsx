@@ -16,7 +16,7 @@ const SECTIONS_HI = [
   },
   {
     title: 'कैब, टैक्सी और टूर पैकेज',
-    body: `यात्रा शुरू होने के 48 घंटे या उससे पहले रद्द करने पर पूरी राशि वापस की जाएगी। 24 से 48 घंटे पहले रद्द करने पर 50% राशि वापस की जाएगी। 24 घंटे से कम समय में रद्द करने पर, या तय समय पर न पहुँचने पर, राशि वापस नहीं की जाएगी।`,
+    body: `यात्रा शुरू होने के 72 घंटे या उससे पहले रद्द करने पर पूरी राशि वापस की जाएगी। 24 से 72 घंटे पहले रद्द करने पर 50% राशि वापस की जाएगी। 24 घंटे से कम समय में रद्द करने पर, या तय समय पर न पहुँचने पर, राशि वापस नहीं की जाएगी।`,
   },
   {
     title: 'ऑनलाइन कैब बुकिंग — पुष्टि या पूरा रिफ़ंड',
@@ -55,7 +55,7 @@ const SECTIONS_EN = [
   },
   {
     title: 'Cabs, taxis and tour packages',
-    body: `Cancel 48 hours or more before the trip starts for a full refund. Cancel between 24 and 48 hours before for a 50% refund. Cancellations less than 24 hours before the trip, and no-shows, are not refunded.`,
+    body: `Cancel 72 hours or more before the trip starts for a full refund. Cancel between 24 and 72 hours before for a 50% refund. Cancellations less than 24 hours before the trip, and no-shows, are not refunded.`,
   },
   {
     title: 'Online cab bookings — confirmed, or a full refund',

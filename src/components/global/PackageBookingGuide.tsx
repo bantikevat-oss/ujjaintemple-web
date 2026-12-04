@@ -74,8 +74,8 @@ const ON_THE_DAY: B[] = [
 
 /** Short form of /cancellation-refund-policy/ — keep in step with RefundPage.tsx. */
 const REFUND: B[] = [
-  { hi: 'यात्रा शुरू होने से 48 घंटे या उससे पहले रद्द करें — पूरी राशि वापस', en: 'Cancel 48 hours or more before the trip starts — full refund' },
-  { hi: '24 से 48 घंटे पहले — 50% राशि वापस', en: '24 to 48 hours before — 50% refund' },
+  { hi: 'यात्रा शुरू होने से 72 घंटे या उससे पहले रद्द करें — पूरी राशि वापस', en: 'Cancel 72 hours or more before the trip starts — full refund' },
+  { hi: '24 से 72 घंटे पहले — 50% राशि वापस', en: '24 to 72 hours before — 50% refund' },
   { hi: '24 घंटे से कम, या तय समय पर न पहुँचने पर — राशि वापस नहीं', en: 'Less than 24 hours, or a no-show — no refund' },
   { hi: 'होटल की रद्दीकरण शर्तें होटल की होती हैं — भुगतान से पहले बताई जाती हैं', en: 'Hotel cancellation terms are the hotel’s — shared before you pay' },
   { hi: 'हम सेवा न दे पाएँ, तो पूरी राशि वापस या नई तारीख — आपकी पसंद', en: 'If we cannot provide the service: full refund or a new date — your choice' },

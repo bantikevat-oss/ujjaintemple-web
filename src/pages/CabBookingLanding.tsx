@@ -85,8 +85,8 @@ export function CabBookingLanding() {
     {
       q: locale === 'hi' ? 'उज्जैन लोकल टैक्सी बुकिंग/कैंसिलेशन पॉलिसी क्या है?' : 'What is the Ujjain local taxi booking/cancellation policy?',
       a: locale === 'hi'
-        ? 'यात्रा शुरू होने के 48 घंटे या पहले रद्द करने पर पूरा किराया वापस, 24 से 48 घंटे पहले 50%, और 24 घंटे से कम या न पहुँचने पर वापसी नहीं। पूरी शर्तें रद्दीकरण और रिफ़ंड नीति पेज पर हैं।'
-        : 'Cancel 48 hours or more before the trip for a full refund, 24 to 48 hours before for 50%, and less than 24 hours before or a no-show is not refunded. Full terms are on the Cancellation & Refund Policy page.'
+        ? 'यात्रा शुरू होने के 72 घंटे या पहले रद्द करने पर पूरा किराया वापस, 24 से 72 घंटे पहले 50%, और 24 घंटे से कम या न पहुँचने पर वापसी नहीं। पूरी शर्तें रद्दीकरण और रिफ़ंड नीति पेज पर हैं।'
+        : 'Cancel 72 hours or more before the trip for a full refund, 24 to 72 hours before for 50%, and less than 24 hours before or a no-show is not refunded. Full terms are on the Cancellation & Refund Policy page.'
     },
     {
       q: locale === 'hi' ? 'क्या मैं आउटस्टेशन के लिए उज्जैन से टैक्सी बुक कर सकता हूँ?' : 'Can I book a taxi from Ujjain for outstation?',
