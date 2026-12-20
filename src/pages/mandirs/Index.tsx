@@ -195,7 +195,7 @@ export function MandirIndex() {
     : `Temples in Ujjain — List of ${mandirs.length} Famous Ujjain Temples, Timings & History`;
   const description = locale === 'hi'
     ? `उज्जैन के ${mandirs.length} मंदिरों की पूरी सूची — महाकालेश्वर ज्योतिर्लिंग, महाकाल लोक, काल भैरव, मंगलनाथ, चिंतामण गणेश, हरसिद्धि शक्तिपीठ, गोपाल मंदिर, चित्रगुप्त मंदिर व अन्य। शिव, शक्ति, गणेश, नवग्रह व जैन मंदिर श्रेणीवार। सत्यापित दर्शन समय, इतिहास, फ़ोटो व मार्गदर्शन।`
-    : `Complete list of ${mandirs.length} temples in Ujjain — Mahakaleshwar Jyotirlinga, Mahakal Lok, Kal Bhairav, Mangalnath, Chintaman Ganesh, Harsiddhi Shakti Peeth, Gopal Mandir, Chitragupta Mandir and more. Shiva, Shakti, Ganesh, Navagraha and Jain temples grouped by deity, with verified darshan timings, history, photos and directions.`;
+    : `List of all ${mandirs.length} temples in Ujjain — Mahakaleshwar, Kal Bhairav, Harsiddhi, Mangalnath, Chintaman Ganesh and more, grouped by deity, with darshan timings and history.`;
 
   return (
     <>

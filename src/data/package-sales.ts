@@ -208,6 +208,10 @@ export const PACKAGE_SALES: Record<string, PackageSales> = {
   },
 
   '84-mahadev-parikrama-package': {
+    metaDescription: {
+      hi: 'उज्जैन चौरासी महादेव परिक्रमा पैकेज — पारंपरिक क्रम में शिवालयों का मार्ग, पूरे समय साथ रहने वाली गाड़ी और रास्ता जानने वाला स्थानीय मार्गदर्शक। 1 या 2 दिन।',
+      en: 'Ujjain 84 Mahadev parikrama package — the shrines in the traditional order, a car that stays with you all day and a local guide who knows the way. 1 or 2 days.',
+    },
     duration: { hi: '2 दिन या अधिक', en: '2 days or more' },
     stay: { hi: 'उज्जैन में, आपकी चुनी श्रेणी', en: 'In Ujjain, in the class you pick' },
     places: { hi: 'शहर भर के चौरासी महादेव शिवालय', en: 'The 84 Mahadev shrines across the city' },
@@ -215,6 +219,10 @@ export const PACKAGE_SALES: Record<string, PackageSales> = {
   },
 
   'ujjain-group-tour-package': {
+    metaDescription: {
+      hi: 'उज्जैन समूह यात्रा पैकेज — 10 से 50 व्यक्तियों के मंडल, समिति, विद्यालय व संस्था हेतु। टेम्पो ट्रैवलर या बस, एक साथ कमरे, एक सम्पर्क व्यक्ति और जीएसटी बिल।',
+      en: 'Ujjain group tour package for mandals, samitis, schools and trusts of 10 to 50 people — tempo traveller or bus, rooms together, one contact and a GST invoice.',
+    },
     duration: { hi: '1 से 3 दिन', en: '1 to 3 days' },
     stay: { hi: 'पूरे समूह के कमरे एक साथ', en: 'Rooms for the whole group together' },
     places: { hi: 'उज्जैन · ओंकारेश्वर (चाहें तो)', en: 'Ujjain · Omkareshwar (if wanted)' },
