@@ -116,7 +116,18 @@ export function DarshanTripLinks({ heading, className = '' }: { heading: { hi: s
       {/* 2026-11-28: "ujjain to indore taxi" sits at ~43 and its page had 6 in-content links
           (after this block went live on 11-13 the Omkareshwar taxi cluster moved 56 → 14, though Google
           ranks the -cab page for it, not -taxi). One text link, exact anchor. */}
+      {/* 2026-12-20: the Omkareshwar card above points at -taxi, which Google does not rank (~0 impr);
+          every Omkareshwar query ranks on -cab, and -cab had in-content links from only 6 pages while
+          its Hindi "doori" queries slid 2.2 → 3-4 (−181 clicks in 14 d). One text link to -cab with the
+          words people search. Additive: the card and its link stay (the -taxi 301 is Aman's call). */}
       <p className="mt-4 text-sm text-ink-soft">
+        {hi ? 'ओंकारेश्वर भी जाना है? ' : 'Adding Omkareshwar? '}
+        <Link to={`${prefix}/transport-in-ujjain/ujjain-to-omkareshwar-cab/`} className="font-semibold text-maroon underline-offset-2 hover:underline">
+          {hi ? 'उज्जैन से ओंकारेश्वर की दूरी' : 'Ujjain to Omkareshwar distance'}
+        </Link>
+        {hi ? ' — लगभग 140 किमी, मार्ग व कैब किराया →' : ' — about 140 km, route and cab fare →'}
+      </p>
+      <p className="mt-2 text-sm text-ink-soft">
         {hi ? 'इंदौर शहर या एयरपोर्ट जाना है? ' : 'Heading to Indore or the airport? '}
         <Link to={`${prefix}/transport-in-ujjain/ujjain-to-indore-taxi/`} className="font-semibold text-maroon underline-offset-2 hover:underline">
           {hi ? 'उज्जैन से इंदौर टैक्सी' : 'Ujjain to Indore Taxi'}
