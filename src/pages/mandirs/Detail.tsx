@@ -306,7 +306,7 @@ export function MandirDetail({ slug }: DetailProps) {
     placeOfWorshipSchema({
       slug: mandir.slug, name: mandir.name.en, nameAlt: mandir.name.hi,
       description: mandir.shortIntro.en,
-      image: `${SITE.url}${mandir.photos[0] || '/images/og/default.webp'}`,
+      image: `${SITE.url}${mandir.photos[0] || '/og/default.webp'}`,
       url: canonical, address: mandir.address.en, geo: mandir.geo,
       hours: toSchemaHours(mandir.darshanTimingSummary.en), telephone: mandir.phone,
     }),
